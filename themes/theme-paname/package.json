@@ -1,0 +1,27 @@
+{
+  "name": "slidev-theme-paname",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thème PANAME (Privacy Auditing of AI Models) : charte Carbone/Figue/Mousse/Curry, logo PANAME en pied de page, logos des quatre institutions sur couverture et page de fin",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "engines": {
+    "slidev": ">=53.0.0"
+  },
+  "slidev": {
+    "colorSchema": "light",
+    "highlighter": "shiki",
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 980,
+      "fonts": {
+        "sans": "Open Sans",
+        "mono": "Inconsolata",
+        "provider": "none"
+      },
+      "favicon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACIElEQVR4nO3YMW4TQRQG4P/N7iQoWQfbAYFTULhLh+QDQEGFKNJQUnAJOmRZdFyAA3AAKBAVBT7AVvSWoAAhEduxN06c2Z1HEUy9O2P0Ct4nbeFiZv/9Z1byLKCUUkoppZRSSimllFJKKaWUUv8Bihk8HLI5+pAnecDYAYDvTwbVaEQ+JoOKFLQDhmAzAvmXjyYP9m+0H67c1INhGtzV79muOb+cf371qT/ezBeSJVYaMujHIE+Qw5Phx9lu5wWjgqH6U3kuke12sLqavQYw3swXkiVWUAF/MRfF1dyt3cIxYOsOI8ARpRbMRdT9tyCuAIIhwPL1r9oFMAACLKjBa/OPiAeQpgVIB5CmBUgHkKYFSAeQpgVIB5CmBUSNZngGHAEODS4CHAMODM8M6vUnxIygKyo/os8ClGU7bctc2oanQZvttLFaTzMiMPC0HBE4KkugoAJ6+aACAPb0sVjPVhfurNH3AEPwhMQQ+TG/P2zNZ/eTKu02Og4fAkCLGCenBSG8vOgtFIMZSfnuztfUcKv0xA3ycJqAygrLuSmPb5+cLplBFLCLol6B0G+Cvf6EjiZ9/vLmeXZ892cHKe0lJUA1H58ZQAKg4pSWHLWIIjtgs1q/3nYPbu7bb6nBgavQaAfYBFR6LM7O3b1bz6YLkR2wJQS6fnCiegUw/xm1hQXU/wHSAaRpAdIBpGkB0gGkaQHSAaRpAdIBpGkB0gGk/Qb/HNm8ETFwTQAAAABJRU5ErkJggg=="
+    }
+  }
+}

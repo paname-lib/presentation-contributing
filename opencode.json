@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "slidev-local": {
+        "type": "remote",
+        "url": "http://localhost:3030/__mcp"
+      }
+    }
+  }
+}

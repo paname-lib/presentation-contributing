@@ -1,0 +1,662 @@
+/*
+ * Thème PANAME pour Slidev — charte « Privacy Auditing of AI Models ».
+ *
+ * Palette de la charte : Carbone (couleur principale), Figue (titres et texte),
+ * accents Mousse (vert) et Curry (jaune orangé), Blanc pour le logo en négatif.
+ *
+ * Habillage épuré : fonds blancs, liseré multicolore en haut, logo PANAME en
+ * pied de page, rangée des quatre institutions (CNIL, ANSSI, PEReN, Inria)
+ * sur la couverture et la page de fin.
+ * Canevas : 980 × 551 px.
+ */
+
+:root {
+  /* Palette de la charte PANAME */
+  --paname-carbone: #1e1d1d;
+  --paname-figue: #7f47dd;
+  --paname-mousse: #88a80d;
+  --paname-curry: #fbae17;
+
+  /* Neutres */
+  --paname-ink: #1d1d1b;
+  --paname-ink-soft: #55565a;
+  --paname-mute: #8f8f8c;
+  --paname-rule: #e3e0d6;
+  --paname-tint-figue: color-mix(in srgb, var(--paname-figue) 6%, white);
+  --paname-tint-neutral: color-mix(in srgb, var(--paname-carbone) 4%, white);
+
+  /* Grille */
+  --paname-mx: 56px;
+  --paname-top: 44px;
+  --paname-bottom: 64px;
+
+  --slidev-theme-primary: var(--paname-figue);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+.slidev-layout.paname {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #fff;
+  color: var(--paname-ink);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.slidev-layout.paname p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.slidev-layout.paname a {
+  color: var(--paname-figue);
+}
+
+/* Cadre des pages de contenu : titre dans le flux, contenu en dessous */
+.paname .paname-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--paname-top) var(--paname-mx) var(--paname-bottom);
+}
+.paname .paname-frame h1,
+.paname .paname-header h1 {
+  margin: 0 0 26px;
+  color: var(--paname-figue);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+}
+
+.paname .paname-header {
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Liseré : bandeaux aux couleurs de la charte                         */
+/* ------------------------------------------------------------------ */
+
+.paname-band {
+  position: absolute;
+  left: 0;
+  display: flex;
+  height: 5px;
+}
+
+.paname-band > span {
+  flex: none;
+  height: 100%;
+}
+
+.paname-band.paname-band-full {
+  right: 0;
+  height: 6px;
+}
+
+/* plus spécifique que `.paname-band > span { flex: none }` */
+.paname-band > span.paname-band-stretch {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pied de page                                                        */
+/* ------------------------------------------------------------------ */
+
+.paname-footer-logo {
+  position: absolute;
+  left: var(--paname-mx);
+  bottom: 18px;
+  height: 26px;
+}
+
+.paname-footer-info {
+  position: absolute;
+  right: var(--paname-mx);
+  bottom: 22px;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  color: var(--paname-mute);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.paname-footer-number {
+  color: var(--paname-figue);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rangée des institutions (couverture et page de fin)                 */
+/* ------------------------------------------------------------------ */
+
+.paname-institutions {
+  position: absolute;
+  left: var(--paname-mx);
+  right: var(--paname-mx);
+  bottom: 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* Sur fond carbone, chaque logo est posé sur un chip blanc (contraste charte) */
+.paname-institutions-dark img {
+  padding: 5px 9px;
+  background: #fff;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Texte : listes, intertitres, tableaux                               */
+/* ------------------------------------------------------------------ */
+
+.paname .paname-text {
+  --paname-size-1: 18px;
+  --paname-size-2: 15.5px;
+  --paname-size-3: 14px;
+}
+
+.paname .paname-text > p,
+.paname .paname-text > div > p {
+  margin-top: 12px;
+}
+
+.paname .paname-text strong,
+.paname .paname-text b {
+  color: var(--paname-figue);
+  font-weight: 700;
+}
+
+.paname .paname-text h2 {
+  margin: 14px 0 0;
+  color: var(--paname-figue);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.paname .paname-text h3 {
+  margin: 14px 0 0;
+  color: var(--paname-ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.paname .paname-text ul,
+.paname .paname-text ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Niveau 1 : texte normal, petit carré figue (couleur des titres) */
+.paname .paname-text li {
+  position: relative;
+  margin: 12px 0 0;
+  padding: 0 0 0 1.15em;
+  color: var(--paname-ink);
+  font-size: var(--paname-size-1);
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+.paname .paname-text li p {
+  margin: 0;
+}
+
+.paname .paname-text ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.1em;
+  top: calc((1.42em - 0.34em) / 2);
+  width: 0.34em;
+  height: 0.34em;
+  background: var(--paname-figue);
+}
+
+/* Niveau 2 : tiret gris */
+.paname .paname-text li ul,
+.paname .paname-text li ol {
+  margin-top: 2px;
+}
+
+.paname .paname-text li li {
+  margin-top: 3px;
+  padding-left: 1.1em;
+  color: var(--paname-ink-soft);
+  font-size: var(--paname-size-2);
+}
+
+.paname .paname-text li ul > li::before {
+  content: '–';
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--paname-mute);
+}
+
+/* Niveau 3 et suivants : point gris */
+.paname .paname-text li li li {
+  font-size: var(--paname-size-3);
+}
+
+.paname .paname-text li li ul > li::before {
+  content: '·';
+  left: 0.15em;
+  font-weight: 700;
+}
+
+/* Listes numérotées */
+.paname .paname-text ol {
+  counter-reset: paname-ol;
+}
+
+.paname .paname-text ol > li {
+  counter-increment: paname-ol;
+  padding-left: 1.5em;
+}
+
+.paname .paname-text ol > li::before {
+  content: counter(paname-ol);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--paname-figue);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pas d'espace avant le premier élément d'une zone */
+.paname .paname-text > :first-child,
+.paname .paname-text > h1 + *,
+.paname .paname-text > :is(ul, ol):first-child > li:first-child,
+.paname .paname-text > h1 + :is(ul, ol) > li:first-child,
+.paname .paname-card > h2 + :is(ul, ol) > li:first-child {
+  margin-top: 0;
+}
+
+/* Tableaux : filets fins, sans aplat */
+.paname .paname-text table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.paname .paname-text tr {
+  border: 0;
+}
+
+.paname .paname-text th {
+  padding: 6px 14px 8px 0;
+  border-bottom: 2px solid var(--paname-figue);
+  color: var(--paname-figue);
+  font-weight: 700;
+  text-align: left;
+}
+
+.paname .paname-text td {
+  padding: 8px 14px 8px 0;
+  border-bottom: 1px solid var(--paname-rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.paname .paname-text blockquote {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paname-figue);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.paname .paname-text code {
+  padding: 0.1em 0.3em;
+  background: var(--paname-tint-neutral);
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.9em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Couverture et page de fin                                           */
+/* ------------------------------------------------------------------ */
+
+.paname-cover-logo {
+  position: absolute;
+  left: 40px;
+  top: 30px;
+  width: 232px;
+}
+
+.paname .paname-cover-body {
+  position: absolute;
+  left: var(--paname-mx);
+  right: var(--paname-mx);
+  top: 176px;
+}
+
+.paname .paname-cover-body h1 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--paname-figue);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.paname .paname-cover-body p {
+  max-width: 700px;
+  margin: 16px 0 0;
+  color: var(--paname-ink-soft);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+.paname .paname-cover-body h1 + p {
+  margin-top: 18px;
+}
+
+.paname .paname-cover-body a {
+  border: 0;
+  color: inherit;
+}
+
+.paname-cover-footer {
+  position: absolute;
+  left: var(--paname-mx);
+  bottom: 100px;
+  color: var(--paname-ink-soft);
+  font-size: 13px;
+}
+
+/* Fond carbone de la couverture et de la page de fin (cover: carbone) */
+.paname-cover-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--paname-carbone);
+}
+
+.paname.paname-dark .paname-cover-body h1 {
+  color: #fff;
+}
+
+.paname.paname-dark .paname-cover-body p,
+.paname.paname-dark .paname-cover-footer {
+  color: color-mix(in srgb, white 82%, var(--paname-carbone));
+}
+
+.paname.paname-dark.paname-end .paname-cover-body h1 {
+  font-size: 40px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Intertitre : grand numéro coloré                                    */
+/* ------------------------------------------------------------------ */
+
+.paname .paname-section-body {
+  position: absolute;
+  left: var(--paname-mx);
+  right: var(--paname-mx);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.paname-section-number {
+  margin-bottom: 6px;
+  font-size: 96px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.paname .paname-section-body h1 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--paname-figue);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.paname .paname-section-body p {
+  margin: 14px 0 0;
+  color: var(--paname-ink-soft);
+  font-size: 20px;
+  font-weight: 300;
+}
+
+/* ------------------------------------------------------------------ */
+/* Deux contenus                                                       */
+/* ------------------------------------------------------------------ */
+
+.paname .paname-cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  min-height: 0;
+}
+
+.paname .paname-bottom {
+  flex: none;
+  margin-top: 18px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.paname .paname-bottom > :first-child {
+  margin-top: 0;
+}
+
+/* Dense lists: smaller fonts on a two-col slide so long lists fit */
+.paname .paname-text.labels-sm,
+.paname .paname-two-cols.labels-sm .paname-text,
+.paname.labels-sm .paname-text {
+  --paname-size-1: 15px;
+  --paname-size-2: 13px;
+  --paname-size-3: 12px;
+}
+.paname.labels-sm .paname-text li {
+  margin-top: 7px;
+  line-height: 1.32;
+  margin-left: 5px;
+}
+.paname.labels-sm .paname-text h2 {
+  font-size: 17px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Encadré : fond teinté figue                                         */
+/* ------------------------------------------------------------------ */
+
+/* Tout ce qui suit le titre reçoit le fond teinté ; les blocs se touchent et forment un seul encadré */
+.paname .paname-hl {
+  --paname-size-1: 20px;
+  --paname-size-2: 16px;
+}
+
+.paname .paname-hl > :not(h1) {
+  margin: 0;
+  padding: 0 34px;
+  background: var(--paname-tint-figue);
+}
+
+.paname .paname-hl > h1 + * {
+  padding-top: 28px;
+}
+
+.paname .paname-hl > :not(h1) + :not(h1) {
+  padding-top: 14px;
+}
+
+.paname .paname-hl > :not(h1):last-child {
+  padding-bottom: 28px;
+}
+
+.paname .paname-hl > ul > li {
+  color: var(--paname-figue);
+  font-weight: 600;
+}
+
+.paname .paname-hl li li {
+  color: var(--paname-ink-soft);
+  font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ */
+/* Comparaison : cartes sur fond neutre très clair                     */
+/* ------------------------------------------------------------------ */
+
+.paname .paname-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.paname .paname-card {
+  box-sizing: border-box;
+  padding: 16px 20px;
+  background: var(--paname-tint-neutral);
+  --paname-size-1: 15.5px;
+  --paname-size-2: 14px;
+  --paname-size-3: 13px;
+}
+
+.paname .paname-card li {
+  margin-top: 6px;
+}
+
+.paname-card-a { --paname-card-color: var(--paname-figue); }
+.paname-card-b { --paname-card-color: var(--paname-mousse); }
+.paname-card-c { --paname-card-color: var(--paname-curry); }
+.paname-card-d { --paname-card-color: var(--paname-carbone); }
+
+.paname .paname-card > h2:first-child {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 21px;
+  color: var(--paname-figue);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.paname .paname-card > h2:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1.25em - 11px) / 2);
+  width: 11px;
+  height: 11px;
+  background: var(--paname-card-color);
+}
+
+/* ------------------------------------------------------------------ */
+/* Vide                                                                */
+/* ------------------------------------------------------------------ */
+
+.paname .paname-free {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--paname-top) var(--paname-mx) var(--paname-bottom);
+}
+
+/* ------------------------------------------------------------------ */
+/* Image seule (layout image) : centrée, contenue sans déformation      */
+/* ------------------------------------------------------------------ */
+
+.paname .paname-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The markdown image is wrapped in a block (<p>/<div>). Make the wrapper a
+   flex item that fills the frame and centers its content, so the <img> has a
+   real height to constrain against. */
+.paname .paname-image-frame > *  {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.paname .paname-image-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ------------------------------------------------------------------ */
+
+/* Vertical centering for content blocks wrapped in ::{.mermaid-wrap} */
+.paname .mermaid-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58vh;
+}
+
+/* Vertical centering for the contribution-loop / review-loop diagrams.
+   NOTE: the diagrams render inside a Shadow DOM, so global CSS cannot size the SVG.
+   Fitting (max-width/max-height, preserved aspect ratio) is injected inline as a
+   style on the <svg> by setup/mermaid-renderer.ts. Only the host + frame centering
+   is done here (the .mermaid shadow host sits in the light DOM as a flex item). */
+.paname.paname-title-only.mermaid-slide .paname-frame {
+  display: flex;
+  flex-direction: column;
+}
+.paname.paname-title-only.mermaid-slide .paname-frame > h1 {
+  flex: 0 0 auto;
+}
+.paname.paname-title-only.mermaid-slide .paname-frame > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+.paname.paname-title-only.mermaid-slide .paname-frame .mermaid {
+  display: block;
+  /* NOT a flex container: as a flex item the SVG's explicit `height:100%` is
+     overridden by the flex cross-axis (content height), so a tall diagram
+     overflows the frame. As a plain block box the SVG's own `width/height:100%`
+     resolve against the bounded frame, and `preserveAspectRatio="meet"` (injected
+     inline by setup/mermaid-renderer.ts) letterboxes/centers it inside. */
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+}
