@@ -153,6 +153,11 @@ Labels classify **what kind** of work an issue or PR is about. Use the ones that
 - `duplicate` - issue is a duplicate. should reference other issue
 - `wontfix` - for us to say no to issues
 - `AI Bugs` - code bugs found with AI
+- `discussion` - a place for a discussion!
+
+::bottom::
+
+__**Remember!**__ This is a _public project_! Feel free to open up issues with `Needs Research` / `question` / `discussion` just to exchange half-baked ideas. We want to welcome outsides into our decision making.
 
 ---
 layout: two-cols-header
