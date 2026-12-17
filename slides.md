@@ -38,7 +38,7 @@ flowchart LR
     A[File an issue] --> B[Create a branch]
     B --> C[Open a pull request]
     C --> D{Work in Draft}
-    D --> C
+    D --> D
     D --> E[Mark ready & request review]
     E --> F[Reviewer submits review]
     F --> G{Request changes?}
@@ -82,21 +82,26 @@ layout: two-cols-header
 # Setting the Type field
 
 Use GitHub's native **Type** field rather than type labels.
+<hr>
 
 ::left::
 
-## Task
+## Feature
 
-A piece of work to be done — new feature, refactor, documentation
-
-::right::
+A **new feature or refactor** — adds or changes behavior in the code
 
 ## Bug
 
-Something is broken and needs fixing
+Something is **broken** and needs fixing
 
 - The **Bug** and **Feature** templates set this automatically
 - The old `type::feature-request` / `type::bug` label family does **not** exist on the repo — the field is the source of truth
+
+::right::
+
+## Task
+
+**Mainly documentation or general admin / organization** — work that touches the project but **not** the code (e.g., changing GitHub settings, housekeeping)
 
 ---
 layout: default
@@ -161,6 +166,7 @@ __**Remember!**__ This is a _public project_! Feel free to open up issues with `
 
 ---
 layout: two-cols-header
+class: labels-sm
 ---
 
 # Labelling etiquette
@@ -170,9 +176,9 @@ layout: two-cols-header
 Keep it light and purposeful:
 
 - **Type**
-    - `Task` for organizational tasks
+    - `Feature` for a new feature or refactor
     - `Bug` for existing features that don't work as expected
-    - `Feature` for new functionality
+    - `Task` for documentation / admin / organization (non-code project work)
 - Add **1–2 category labels** so people can filter (`documentation`, `Tests`, …)
 - Mark **`good first issue`** when it's beginner-friendly
 - Don't stack labels just to describe — a cluttered issue is hard to triage
@@ -224,6 +230,10 @@ git checkout -b 28-add-dockerfile origin/main
 ```
 
 Keep the work **scope-limited** — one issue, one branch, one pull request.
+
+::bottom::
+
+Keeping new branches in your own fork keeps the main repo **uncluttered** and also promotes **one-PR, one-contributor**
 
 ---
 layout: two-cols-header
@@ -318,7 +328,7 @@ class: mermaid-slide
 
 # The review loop
 
-```mermaid 
+```mermaid {scale: 0.5}
 sequenceDiagram
     autonumber
     participant A as Pull requester
@@ -354,6 +364,37 @@ layout: highlight
 layout: comparison
 ---
 
+# Ways of making comments
+
+::a::
+
+## Standard Comment
+
+Provide text associated with a specific line, block of lines or a file as a whole that the author can interpret to make the corresponding changes
+
+
+::b::
+
+## Code Suggestion
+
+Provide a snippet of code that the author can approve/disapprove quickly as a replacement for the line(s) you have indicated. Done by adding a code-block with the `suggestion` meta,
+
+~~~
+```suggestion
+replacement-code-here
+```
+~~~
+
+::c::
+
+## Push to their branch
+
+This should be **avoided** without the express permission of the original author or if the original author has abandoned the work.
+
+---
+layout: comparison
+---
+
 # Approve vs Comment
 
 ::a::
@@ -382,11 +423,9 @@ Merging is blocked until the same reviewer approves.
 
 ::d::
 
-## Approve later
+## PR or Line Comments
 
-Comment first, get the fixes, then come back and **approve** once you're satisfied.
-
-*If the change is good, approve it.*
+Feel free to make comments outside of a review, but they are considered friendly suggestions or discussion.
 
 ---
 layout: image
